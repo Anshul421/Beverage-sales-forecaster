@@ -1,0 +1,2238 @@
+{
+  "Alabama": {
+    "best_model": "XGBoost",
+    "best_metric_value": 0.7994,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 1899475.18,
+          "MAE": 1704127.76,
+          "MAPE": 0.832,
+          "train_time_seconds": 6.75
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 7679014.98,
+          "MAE": 5894184.59,
+          "MAPE": 2.8821,
+          "train_time_seconds": 0.99
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 1798073.77,
+          "MAE": 1633906.28,
+          "MAPE": 0.7994,
+          "train_time_seconds": 1.1
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 11596123.64,
+          "MAE": 11436659.07,
+          "MAPE": 5.5887,
+          "train_time_seconds": 8.91
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 7862674.14,
+          "MAE": 7332129.13,
+          "MAPE": 3.5826,
+          "train_time_seconds": 1.99
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Arizona": {
+    "best_model": "LSTM",
+    "best_metric_value": 1.5202,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 7643226.17,
+          "MAE": 6940473.5,
+          "MAPE": 3.0907,
+          "train_time_seconds": 2.76
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 7987421.56,
+          "MAE": 7042504.67,
+          "MAPE": 3.1252,
+          "train_time_seconds": 1.42
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 9926070.87,
+          "MAE": 8357179.1,
+          "MAPE": 3.7219,
+          "train_time_seconds": 0.37
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 3533477.39,
+          "MAE": 3425470.1,
+          "MAPE": 1.5202,
+          "train_time_seconds": 7.22
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 5050180.72,
+          "MAE": 4352649.74,
+          "MAPE": 1.9345,
+          "train_time_seconds": 0.36
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Arkansas": {
+    "best_model": "Prophet",
+    "best_metric_value": 2.3907,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 3701385.84,
+          "MAE": 3424991.43,
+          "MAPE": 3.1037,
+          "train_time_seconds": 1.81
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 3841349.81,
+          "MAE": 3317364.11,
+          "MAPE": 2.9979,
+          "train_time_seconds": 1.75
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 4488574.42,
+          "MAE": 4144246.28,
+          "MAPE": 3.7506,
+          "train_time_seconds": 0.34
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 4374388.45,
+          "MAE": 4367422.72,
+          "MAPE": 3.9493,
+          "train_time_seconds": 5.82
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 3172908.49,
+          "MAE": 2643454.66,
+          "MAPE": 2.3907,
+          "train_time_seconds": 0.35
+        },
+        "status": "success"
+      }
+    }
+  },
+  "California": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.1817,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 1937607.4,
+          "MAE": 1590419.41,
+          "MAPE": 0.1817,
+          "train_time_seconds": 3.97
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 33741033.87,
+          "MAE": 31689831.33,
+          "MAPE": 3.6139,
+          "train_time_seconds": 0.98
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 60333028.83,
+          "MAE": 56630418.45,
+          "MAPE": 6.448,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 45868734.48,
+          "MAE": 45229236.03,
+          "MAPE": 5.1534,
+          "train_time_seconds": 6.34
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 43361896.92,
+          "MAE": 37606939.72,
+          "MAPE": 4.2766,
+          "train_time_seconds": 0.34
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Colorado": {
+    "best_model": "ARIMA",
+    "best_metric_value": 1.0991,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 2164592.12,
+          "MAE": 1947821.96,
+          "MAPE": 1.0991,
+          "train_time_seconds": 2.7
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 5410575.67,
+          "MAE": 4351821.48,
+          "MAPE": 2.4576,
+          "train_time_seconds": 1.09
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 5445478.69,
+          "MAE": 4979947.32,
+          "MAPE": 2.8103,
+          "train_time_seconds": 0.27
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2557392.16,
+          "MAE": 2516642.95,
+          "MAPE": 1.4207,
+          "train_time_seconds": 4.64
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 7975137.72,
+          "MAE": 7531779.93,
+          "MAPE": 4.2515,
+          "train_time_seconds": 0.31
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Connecticut": {
+    "best_model": "XGBoost",
+    "best_metric_value": 2.339,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 3371248.39,
+          "MAE": 3131279.96,
+          "MAPE": 3.5026,
+          "train_time_seconds": 1.71
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 4970131.28,
+          "MAE": 4355630.89,
+          "MAPE": 4.8742,
+          "train_time_seconds": 0.88
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 2357285.45,
+          "MAE": 2099559.56,
+          "MAPE": 2.339,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 4647195.58,
+          "MAE": 4634290.48,
+          "MAPE": 5.1718,
+          "train_time_seconds": 6.71
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 2918599.06,
+          "MAE": 2376083.05,
+          "MAPE": 2.6505,
+          "train_time_seconds": 0.53
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Florida": {
+    "best_model": "LSTM",
+    "best_metric_value": 1.9071,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 17348872.5,
+          "MAE": 16535623.74,
+          "MAPE": 2.1682,
+          "train_time_seconds": 1.94
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 36541493.05,
+          "MAE": 34515278.77,
+          "MAPE": 4.5322,
+          "train_time_seconds": 1.02
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 50905215.51,
+          "MAE": 45534289.77,
+          "MAPE": 5.9643,
+          "train_time_seconds": 0.37
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 15102225.7,
+          "MAE": 14541033.78,
+          "MAPE": 1.9071,
+          "train_time_seconds": 6.17
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 29814774.61,
+          "MAE": 26584872.1,
+          "MAPE": 3.4833,
+          "train_time_seconds": 0.44
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Georgia": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.1827,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 819574.27,
+          "MAE": 692329.31,
+          "MAPE": 0.1827,
+          "train_time_seconds": 1.51
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 14822720.06,
+          "MAE": 12614757.41,
+          "MAPE": 3.3444,
+          "train_time_seconds": 0.76
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 12139901.23,
+          "MAE": 11051509.96,
+          "MAPE": 2.9198,
+          "train_time_seconds": 0.28
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2023162.52,
+          "MAE": 1730452.43,
+          "MAPE": 0.4603,
+          "train_time_seconds": 4.91
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 12778984.35,
+          "MAE": 12046859.71,
+          "MAPE": 3.1884,
+          "train_time_seconds": 0.54
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Illinois": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.873,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 2838740.41,
+          "MAE": 2836310.39,
+          "MAPE": 0.873,
+          "train_time_seconds": 2.95
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 11189754.3,
+          "MAE": 9508126.41,
+          "MAPE": 2.9266,
+          "train_time_seconds": 0.9
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 11958676.92,
+          "MAE": 11164010.75,
+          "MAPE": 3.4362,
+          "train_time_seconds": 0.36
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 27850848.07,
+          "MAE": 27653460.34,
+          "MAPE": 8.5116,
+          "train_time_seconds": 4.97
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 14259872.68,
+          "MAE": 13388514.65,
+          "MAPE": 4.1209,
+          "train_time_seconds": 0.35
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Indiana": {
+    "best_model": "XGBoost",
+    "best_metric_value": 0.6684,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 4892199.23,
+          "MAE": 4466074.33,
+          "MAPE": 2.0091,
+          "train_time_seconds": 2.26
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 8594459.52,
+          "MAE": 7863566.95,
+          "MAPE": 3.5362,
+          "train_time_seconds": 1.09
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 1621885.13,
+          "MAE": 1486651.68,
+          "MAPE": 0.6684,
+          "train_time_seconds": 0.37
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2329867.9,
+          "MAE": 2288314.17,
+          "MAPE": 1.0289,
+          "train_time_seconds": 6.57
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 6830468.79,
+          "MAE": 5860508.11,
+          "MAPE": 2.6355,
+          "train_time_seconds": 0.37
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Iowa": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.6892,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 985275.39,
+          "MAE": 794276.58,
+          "MAPE": 0.6892,
+          "train_time_seconds": 2.66
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 4790005.64,
+          "MAE": 4470131.92,
+          "MAPE": 3.8631,
+          "train_time_seconds": 0.86
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 5764827.43,
+          "MAE": 5371158.64,
+          "MAPE": 4.6393,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 1694065.18,
+          "MAE": 1413315.35,
+          "MAPE": 1.226,
+          "train_time_seconds": 4.42
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 2724031.22,
+          "MAE": 2157910.77,
+          "MAPE": 1.8645,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Kansas": {
+    "best_model": "Prophet",
+    "best_metric_value": 2.1157,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 4373434.45,
+          "MAE": 4024268.42,
+          "MAPE": 4.4506,
+          "train_time_seconds": 1.58
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 5206594.39,
+          "MAE": 4881477.91,
+          "MAPE": 5.3915,
+          "train_time_seconds": 0.87
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 3387215.86,
+          "MAE": 3283850.26,
+          "MAPE": 3.6149,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2298043.05,
+          "MAE": 2195346.19,
+          "MAPE": 2.4106,
+          "train_time_seconds": 6.02
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 2272800.9,
+          "MAE": 1920791.27,
+          "MAPE": 2.1157,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Kentucky": {
+    "best_model": "XGBoost",
+    "best_metric_value": 0.5602,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 4496004.13,
+          "MAE": 4136222.19,
+          "MAPE": 2.4026,
+          "train_time_seconds": 1.57
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 6392158.49,
+          "MAE": 5617323.67,
+          "MAPE": 3.259,
+          "train_time_seconds": 0.81
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 1262527.77,
+          "MAE": 966023.02,
+          "MAPE": 0.5602,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2850880.96,
+          "MAE": 2770092.25,
+          "MAPE": 1.6084,
+          "train_time_seconds": 5.65
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 4364040.24,
+          "MAE": 3480896.82,
+          "MAPE": 2.02,
+          "train_time_seconds": 0.33
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Louisiana": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.7617,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 1670390.03,
+          "MAE": 1403793.89,
+          "MAPE": 0.7617,
+          "train_time_seconds": 1.85
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 7545026.92,
+          "MAE": 6160500.35,
+          "MAPE": 3.3483,
+          "train_time_seconds": 0.93
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 7256284.29,
+          "MAE": 6527072.2,
+          "MAPE": 3.5435,
+          "train_time_seconds": 0.28
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2795885.14,
+          "MAE": 2772292.25,
+          "MAPE": 1.5065,
+          "train_time_seconds": 4.91
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 6780969.76,
+          "MAE": 6398612.0,
+          "MAPE": 3.4761,
+          "train_time_seconds": 0.29
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Maine": {
+    "best_model": "LSTM",
+    "best_metric_value": 0.6521,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 737765.04,
+          "MAE": 683399.42,
+          "MAPE": 1.4492,
+          "train_time_seconds": 0.81
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 1939473.01,
+          "MAE": 1532506.41,
+          "MAPE": 3.26,
+          "train_time_seconds": 1.01
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 451103.53,
+          "MAE": 390804.13,
+          "MAPE": 0.8303,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 333110.38,
+          "MAE": 307522.13,
+          "MAPE": 0.6521,
+          "train_time_seconds": 5.05
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 4272562.74,
+          "MAE": 4070177.42,
+          "MAPE": 8.6417,
+          "train_time_seconds": 0.38
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Maryland": {
+    "best_model": "ARIMA",
+    "best_metric_value": 1.0966,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 1954378.7,
+          "MAE": 1788122.84,
+          "MAPE": 1.0966,
+          "train_time_seconds": 1.84
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 6450930.75,
+          "MAE": 5978845.42,
+          "MAPE": 3.6701,
+          "train_time_seconds": 1.02
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 5454332.76,
+          "MAE": 5234285.86,
+          "MAPE": 3.2115,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 5091686.47,
+          "MAE": 5042521.63,
+          "MAPE": 3.095,
+          "train_time_seconds": 5.44
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 6169540.9,
+          "MAE": 5181956.78,
+          "MAPE": 3.1814,
+          "train_time_seconds": 0.39
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Massachusetts": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.422,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 793572.12,
+          "MAE": 783204.28,
+          "MAPE": 0.422,
+          "train_time_seconds": 3.01
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 7490849.87,
+          "MAE": 6726313.45,
+          "MAPE": 3.625,
+          "train_time_seconds": 0.89
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 4329088.29,
+          "MAE": 4300607.33,
+          "MAPE": 2.3175,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 3564247.08,
+          "MAE": 3551422.87,
+          "MAPE": 1.9138,
+          "train_time_seconds": 5.83
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 6507872.13,
+          "MAE": 5418978.57,
+          "MAPE": 2.9198,
+          "train_time_seconds": 0.37
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Michigan": {
+    "best_model": "XGBoost",
+    "best_metric_value": 0.8262,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 3574802.01,
+          "MAE": 3232687.99,
+          "MAPE": 1.1073,
+          "train_time_seconds": 2.24
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 9762180.54,
+          "MAE": 8891239.46,
+          "MAPE": 3.049,
+          "train_time_seconds": 1.66
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 2667476.16,
+          "MAE": 2410644.23,
+          "MAPE": 0.8262,
+          "train_time_seconds": 0.44
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 7077894.88,
+          "MAE": 7022721.93,
+          "MAPE": 2.4077,
+          "train_time_seconds": 6.74
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 12950922.22,
+          "MAE": 12107114.69,
+          "MAPE": 4.1506,
+          "train_time_seconds": 0.39
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Minnesota": {
+    "best_model": "LSTM",
+    "best_metric_value": 0.3602,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 818973.17,
+          "MAE": 662030.81,
+          "MAPE": 0.4263,
+          "train_time_seconds": 2.88
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 7775696.45,
+          "MAE": 7447237.9,
+          "MAPE": 4.7861,
+          "train_time_seconds": 0.99
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 3214531.6,
+          "MAE": 2498588.84,
+          "MAPE": 1.6033,
+          "train_time_seconds": 0.31
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 661800.62,
+          "MAE": 561960.1,
+          "MAPE": 0.3602,
+          "train_time_seconds": 5.54
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 4619472.23,
+          "MAE": 3459973.54,
+          "MAPE": 2.2201,
+          "train_time_seconds": 0.31
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Mississippi": {
+    "best_model": "XGBoost",
+    "best_metric_value": 1.0458,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 1994782.15,
+          "MAE": 1829916.77,
+          "MAPE": 1.4861,
+          "train_time_seconds": 0.63
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 3601273.72,
+          "MAE": 3055923.34,
+          "MAPE": 2.4821,
+          "train_time_seconds": 2.86
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 1371688.35,
+          "MAE": 1287561.39,
+          "MAPE": 1.0458,
+          "train_time_seconds": 0.55
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2782236.9,
+          "MAE": 2718752.47,
+          "MAPE": 2.2081,
+          "train_time_seconds": 5.97
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 13507467.61,
+          "MAE": 13286138.59,
+          "MAPE": 10.791,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Missouri": {
+    "best_model": "LSTM",
+    "best_metric_value": 0.8274,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 8281263.72,
+          "MAE": 7639244.16,
+          "MAPE": 3.9403,
+          "train_time_seconds": 2.1
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 10037370.31,
+          "MAE": 9564433.69,
+          "MAPE": 4.9219,
+          "train_time_seconds": 0.99
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 6797618.65,
+          "MAE": 5233119.11,
+          "MAPE": 2.6797,
+          "train_time_seconds": 0.32
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 1810635.34,
+          "MAE": 1609999.86,
+          "MAPE": 0.8274,
+          "train_time_seconds": 5.35
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 3855732.09,
+          "MAE": 2971836.12,
+          "MAPE": 1.5253,
+          "train_time_seconds": 0.36
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Nebraska": {
+    "best_model": "ExponentialSmoothing",
+    "best_metric_value": 2.3752,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 3004131.12,
+          "MAE": 2749514.7,
+          "MAPE": 4.4308,
+          "train_time_seconds": 0.83
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 1747313.52,
+          "MAE": 1483667.65,
+          "MAPE": 2.3752,
+          "train_time_seconds": 1.27
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 1722596.61,
+          "MAE": 1583531.39,
+          "MAPE": 2.5376,
+          "train_time_seconds": 0.32
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 1724713.09,
+          "MAE": 1492815.09,
+          "MAPE": 2.4096,
+          "train_time_seconds": 5.62
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 4928518.53,
+          "MAE": 4817357.85,
+          "MAPE": 7.7148,
+          "train_time_seconds": 0.45
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Nevada": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.6258,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 643258.42,
+          "MAE": 642557.42,
+          "MAPE": 0.6258,
+          "train_time_seconds": 3.27
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 3642501.93,
+          "MAE": 3244573.68,
+          "MAPE": 3.16,
+          "train_time_seconds": 1.04
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 2306664.58,
+          "MAE": 1778343.82,
+          "MAPE": 1.7322,
+          "train_time_seconds": 0.39
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2574604.98,
+          "MAE": 2565119.21,
+          "MAPE": 2.4982,
+          "train_time_seconds": 4.88
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 4312140.93,
+          "MAE": 3790824.09,
+          "MAPE": 3.6915,
+          "train_time_seconds": 0.38
+        },
+        "status": "success"
+      }
+    }
+  },
+  "New Hampshire": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.5373,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 302430.87,
+          "MAE": 301279.29,
+          "MAPE": 0.5373,
+          "train_time_seconds": 2.25
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 1733965.09,
+          "MAE": 1440484.32,
+          "MAPE": 2.569,
+          "train_time_seconds": 0.95
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 1142505.64,
+          "MAE": 1054886.69,
+          "MAPE": 1.8814,
+          "train_time_seconds": 0.28
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 4624749.28,
+          "MAE": 4564671.13,
+          "MAPE": 8.1413,
+          "train_time_seconds": 4.84
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 3083838.96,
+          "MAE": 2835000.05,
+          "MAPE": 5.0561,
+          "train_time_seconds": 0.31
+        },
+        "status": "success"
+      }
+    }
+  },
+  "New Mexico": {
+    "best_model": "LSTM",
+    "best_metric_value": 2.0513,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 1910705.58,
+          "MAE": 1750656.1,
+          "MAPE": 2.3981,
+          "train_time_seconds": 1.46
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 2770193.14,
+          "MAE": 2348267.0,
+          "MAPE": 3.2141,
+          "train_time_seconds": 0.93
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 2448492.42,
+          "MAE": 1958936.08,
+          "MAPE": 2.6794,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 1521316.57,
+          "MAE": 1498943.02,
+          "MAPE": 2.0513,
+          "train_time_seconds": 4.95
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 2254887.22,
+          "MAE": 2042842.76,
+          "MAPE": 2.7975,
+          "train_time_seconds": 0.29
+        },
+        "status": "success"
+      }
+    }
+  },
+  "New York": {
+    "best_model": "ARIMA",
+    "best_metric_value": 1.5091,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 7354711.86,
+          "MAE": 6627571.96,
+          "MAPE": 1.5091,
+          "train_time_seconds": 1.85
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 14567454.63,
+          "MAE": 11483013.61,
+          "MAPE": 2.6148,
+          "train_time_seconds": 1.13
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 11647053.75,
+          "MAE": 11036013.1,
+          "MAPE": 2.5137,
+          "train_time_seconds": 0.32
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 8646147.97,
+          "MAE": 8585499.34,
+          "MAPE": 1.9555,
+          "train_time_seconds": 5.45
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 21951779.19,
+          "MAE": 19246534.68,
+          "MAPE": 4.3843,
+          "train_time_seconds": 0.38
+        },
+        "status": "success"
+      }
+    }
+  },
+  "North Carolina": {
+    "best_model": "LSTM",
+    "best_metric_value": 0.609,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 8931616.22,
+          "MAE": 8221739.12,
+          "MAPE": 2.2996,
+          "train_time_seconds": 1.13
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 11941306.03,
+          "MAE": 10752806.85,
+          "MAPE": 3.0045,
+          "train_time_seconds": 0.68
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 5941391.44,
+          "MAE": 4935366.72,
+          "MAPE": 1.3787,
+          "train_time_seconds": 0.29
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2617017.17,
+          "MAE": 2176429.02,
+          "MAPE": 0.609,
+          "train_time_seconds": 4.51
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 14923938.33,
+          "MAE": 13234872.98,
+          "MAPE": 3.7015,
+          "train_time_seconds": 0.29
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Ohio": {
+    "best_model": "ARIMA",
+    "best_metric_value": 1.8268,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 7480557.52,
+          "MAE": 6827862.77,
+          "MAPE": 1.8268,
+          "train_time_seconds": 1.27
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 13351952.23,
+          "MAE": 10579233.39,
+          "MAPE": 2.8302,
+          "train_time_seconds": 0.81
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 18583159.5,
+          "MAE": 16933908.5,
+          "MAPE": 4.5305,
+          "train_time_seconds": 0.25
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 12420261.19,
+          "MAE": 12389531.43,
+          "MAPE": 3.3146,
+          "train_time_seconds": 4.79
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 14153714.25,
+          "MAE": 12680748.71,
+          "MAPE": 3.3926,
+          "train_time_seconds": 0.36
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Oklahoma": {
+    "best_model": "Prophet",
+    "best_metric_value": 1.957,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 5634868.34,
+          "MAE": 5237587.11,
+          "MAPE": 3.5751,
+          "train_time_seconds": 1.13
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 5265817.2,
+          "MAE": 4285006.3,
+          "MAPE": 2.9161,
+          "train_time_seconds": 0.8
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 8945254.04,
+          "MAE": 8287667.72,
+          "MAPE": 5.6519,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 5179953.83,
+          "MAE": 5167802.85,
+          "MAPE": 3.5174,
+          "train_time_seconds": 4.64
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 3596230.1,
+          "MAE": 2876265.16,
+          "MAPE": 1.957,
+          "train_time_seconds": 0.31
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Oregon": {
+    "best_model": "XGBoost",
+    "best_metric_value": 1.0264,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 1818248.44,
+          "MAE": 1547848.65,
+          "MAPE": 1.3563,
+          "train_time_seconds": 2.34
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 3373249.88,
+          "MAE": 2768394.57,
+          "MAPE": 2.4154,
+          "train_time_seconds": 1.15
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 1490132.47,
+          "MAE": 1182120.37,
+          "MAPE": 1.0264,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 9746299.8,
+          "MAE": 9673668.58,
+          "MAPE": 8.4396,
+          "train_time_seconds": 5.02
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 5267054.0,
+          "MAE": 4783890.0,
+          "MAPE": 4.1738,
+          "train_time_seconds": 0.32
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Pennsylvania": {
+    "best_model": "LSTM",
+    "best_metric_value": 1.0068,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 7174500.43,
+          "MAE": 6586818.11,
+          "MAPE": 1.8094,
+          "train_time_seconds": 1.91
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 14710478.08,
+          "MAE": 13709149.24,
+          "MAPE": 3.7659,
+          "train_time_seconds": 1.08
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 17038971.16,
+          "MAE": 15521076.12,
+          "MAPE": 4.2637,
+          "train_time_seconds": 0.55
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 3704413.67,
+          "MAE": 3665041.8,
+          "MAPE": 1.0068,
+          "train_time_seconds": 5.69
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 10667929.66,
+          "MAE": 8722485.35,
+          "MAPE": 2.3961,
+          "train_time_seconds": 0.32
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Rhode Island": {
+    "best_model": "LSTM",
+    "best_metric_value": 0.5747,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 546599.02,
+          "MAE": 493771.52,
+          "MAPE": 1.8897,
+          "train_time_seconds": 1.2
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 1240403.74,
+          "MAE": 1013411.85,
+          "MAPE": 3.8846,
+          "train_time_seconds": 0.99
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 352002.8,
+          "MAE": 282729.54,
+          "MAPE": 1.0801,
+          "train_time_seconds": 0.31
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 172985.8,
+          "MAE": 151384.77,
+          "MAPE": 0.5747,
+          "train_time_seconds": 6.1
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 1021426.59,
+          "MAE": 774727.63,
+          "MAPE": 2.9434,
+          "train_time_seconds": 0.32
+        },
+        "status": "success"
+      }
+    }
+  },
+  "South Carolina": {
+    "best_model": "XGBoost",
+    "best_metric_value": 1.3492,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 5842477.1,
+          "MAE": 5407705.56,
+          "MAPE": 2.7774,
+          "train_time_seconds": 1.48
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 6387189.06,
+          "MAE": 5046121.17,
+          "MAPE": 2.5853,
+          "train_time_seconds": 1.36
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 2971469.46,
+          "MAE": 2631912.07,
+          "MAPE": 1.3492,
+          "train_time_seconds": 0.4
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 4894479.05,
+          "MAE": 4874985.62,
+          "MAPE": 2.4998,
+          "train_time_seconds": 6.48
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 7894229.47,
+          "MAE": 6941777.48,
+          "MAPE": 3.5631,
+          "train_time_seconds": 0.35
+        },
+        "status": "success"
+      }
+    }
+  },
+  "South Dakota": {
+    "best_model": "XGBoost",
+    "best_metric_value": 1.9898,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 674901.56,
+          "MAE": 614351.54,
+          "MAPE": 2.1532,
+          "train_time_seconds": 2.9
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 933962.24,
+          "MAE": 753188.63,
+          "MAPE": 2.6369,
+          "train_time_seconds": 0.97
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 658736.0,
+          "MAE": 567641.1,
+          "MAPE": 1.9898,
+          "train_time_seconds": 0.33
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 1861067.54,
+          "MAE": 1814449.9,
+          "MAPE": 6.3552,
+          "train_time_seconds": 6.48
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 1756405.08,
+          "MAE": 1691780.05,
+          "MAPE": 5.9223,
+          "train_time_seconds": 0.33
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Tennessee": {
+    "best_model": "LSTM",
+    "best_metric_value": 0.4704,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 7363218.06,
+          "MAE": 6793116.63,
+          "MAPE": 2.6186,
+          "train_time_seconds": 1.93
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 10056031.86,
+          "MAE": 8859309.78,
+          "MAPE": 3.4085,
+          "train_time_seconds": 0.98
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 5787394.0,
+          "MAE": 5164017.56,
+          "MAPE": 1.9904,
+          "train_time_seconds": 0.32
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 1486448.45,
+          "MAE": 1219377.87,
+          "MAPE": 0.4704,
+          "train_time_seconds": 5.98
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 7451232.14,
+          "MAE": 6398911.77,
+          "MAPE": 2.465,
+          "train_time_seconds": 0.37
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Texas": {
+    "best_model": "ARIMA",
+    "best_metric_value": 1.4627,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 14517245.26,
+          "MAE": 13214994.95,
+          "MAPE": 1.4627,
+          "train_time_seconds": 1.35
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 36002124.67,
+          "MAE": 28413721.07,
+          "MAPE": 3.1462,
+          "train_time_seconds": 1.72
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 36842284.75,
+          "MAE": 33776186.81,
+          "MAPE": 3.7395,
+          "train_time_seconds": 0.68
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 47130003.38,
+          "MAE": 46580943.16,
+          "MAPE": 5.1584,
+          "train_time_seconds": 6.77
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 31665515.79,
+          "MAE": 28246021.04,
+          "MAPE": 3.1268,
+          "train_time_seconds": 0.61
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Utah": {
+    "best_model": "LSTM",
+    "best_metric_value": 0.1031,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 1184877.67,
+          "MAE": 1170497.5,
+          "MAPE": 1.3894,
+          "train_time_seconds": 4.2
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 2485295.75,
+          "MAE": 1947080.74,
+          "MAPE": 2.3124,
+          "train_time_seconds": 1.34
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 2023051.52,
+          "MAE": 1793132.94,
+          "MAPE": 2.13,
+          "train_time_seconds": 0.38
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 118884.49,
+          "MAE": 86712.79,
+          "MAPE": 0.1031,
+          "train_time_seconds": 6.1
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 3817004.05,
+          "MAE": 3542547.69,
+          "MAPE": 4.2047,
+          "train_time_seconds": 0.34
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Vermont": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.0494,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 10125.73,
+          "MAE": 8953.52,
+          "MAPE": 0.0494,
+          "train_time_seconds": 1.49
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 517371.79,
+          "MAE": 386984.83,
+          "MAPE": 2.134,
+          "train_time_seconds": 0.92
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 82232.09,
+          "MAE": 69567.48,
+          "MAPE": 0.3837,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 1037193.72,
+          "MAE": 1017370.57,
+          "MAPE": 5.6111,
+          "train_time_seconds": 5.48
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 1059372.33,
+          "MAE": 953661.5,
+          "MAPE": 5.2596,
+          "train_time_seconds": 0.35
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Virginia": {
+    "best_model": "ARIMA",
+    "best_metric_value": 2.6781,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 8433614.16,
+          "MAE": 7768857.41,
+          "MAPE": 2.6781,
+          "train_time_seconds": 1.49
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 9730321.87,
+          "MAE": 8819586.17,
+          "MAPE": 3.0356,
+          "train_time_seconds": 0.83
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 8202886.2,
+          "MAE": 7970406.07,
+          "MAPE": 2.7426,
+          "train_time_seconds": 0.29
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 18400407.4,
+          "MAE": 18368741.12,
+          "MAPE": 6.324,
+          "train_time_seconds": 5.29
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 9279168.63,
+          "MAE": 7982067.73,
+          "MAPE": 2.7496,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Washington": {
+    "best_model": "XGBoost",
+    "best_metric_value": 1.83,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 5564260.74,
+          "MAE": 5152724.83,
+          "MAPE": 2.7615,
+          "train_time_seconds": 1.7
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 6113636.6,
+          "MAE": 4718105.59,
+          "MAPE": 2.5266,
+          "train_time_seconds": 1.15
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 3634559.92,
+          "MAE": 3417284.29,
+          "MAPE": 1.83,
+          "train_time_seconds": 0.33
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 4903993.23,
+          "MAE": 4696536.66,
+          "MAPE": 2.516,
+          "train_time_seconds": 5.31
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 8435594.87,
+          "MAE": 7504280.57,
+          "MAPE": 4.0157,
+          "train_time_seconds": 0.3
+        },
+        "status": "success"
+      }
+    }
+  },
+  "West Virginia": {
+    "best_model": "ExponentialSmoothing",
+    "best_metric_value": 2.2232,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 3420307.56,
+          "MAE": 3176190.49,
+          "MAPE": 4.1985,
+          "train_time_seconds": 1.49
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 2205146.58,
+          "MAE": 1685979.8,
+          "MAPE": 2.2232,
+          "train_time_seconds": 1.02
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 5273050.81,
+          "MAE": 5193979.94,
+          "MAPE": 6.8388,
+          "train_time_seconds": 0.36
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 3840885.43,
+          "MAE": 3825149.57,
+          "MAPE": 5.0402,
+          "train_time_seconds": 5.72
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 2348935.94,
+          "MAE": 1936874.67,
+          "MAPE": 2.5523,
+          "train_time_seconds": 0.31
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Wisconsin": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.3329,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 619792.02,
+          "MAE": 521135.83,
+          "MAPE": 0.3329,
+          "train_time_seconds": 2.03
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 6635631.65,
+          "MAE": 6149916.19,
+          "MAPE": 3.9252,
+          "train_time_seconds": 1.14
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 2947477.94,
+          "MAE": 2640039.09,
+          "MAPE": 1.6856,
+          "train_time_seconds": 0.36
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 2042962.45,
+          "MAE": 1993875.36,
+          "MAPE": 1.2705,
+          "train_time_seconds": 5.42
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 5478741.46,
+          "MAE": 4494331.13,
+          "MAPE": 2.8644,
+          "train_time_seconds": 0.31
+        },
+        "status": "success"
+      }
+    }
+  },
+  "Wyoming": {
+    "best_model": "ARIMA",
+    "best_metric_value": 0.0946,
+    "primary_metric": "MAPE",
+    "model_comparison": {
+      "ARIMA": {
+        "metrics": {
+          "RMSE": 21682.45,
+          "MAE": 20071.27,
+          "MAPE": 0.0946,
+          "train_time_seconds": 0.8
+        },
+        "status": "success"
+      },
+      "ExponentialSmoothing": {
+        "metrics": {
+          "RMSE": 685303.28,
+          "MAE": 477457.88,
+          "MAPE": 2.25,
+          "train_time_seconds": 0.74
+        },
+        "status": "success"
+      },
+      "XGBoost": {
+        "metrics": {
+          "RMSE": 236518.39,
+          "MAE": 228201.5,
+          "MAPE": 1.0753,
+          "train_time_seconds": 0.26
+        },
+        "status": "success"
+      },
+      "LSTM": {
+        "metrics": {
+          "RMSE": 78699.0,
+          "MAE": 78173.11,
+          "MAPE": 0.3684,
+          "train_time_seconds": 4.96
+        },
+        "status": "success"
+      },
+      "Prophet": {
+        "metrics": {
+          "RMSE": 1471605.48,
+          "MAE": 1397910.76,
+          "MAPE": 6.5872,
+          "train_time_seconds": 0.28
+        },
+        "status": "success"
+      }
+    }
+  }
+}

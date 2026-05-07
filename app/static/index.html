@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beverage Sales Forecasting Dashboard</title>
+  <meta name="description" content="Interactive dashboard for US beverage sales forecasting powered by ARIMA, Prophet, ETS, and XGBoost models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0d14;
+      --surface: #111827;
+      --card: #1a2235;
+      --border: #1e2d45;
+      --accent: #3b82f6;
+      --accent2: #8b5cf6;
+      --accent3: #10b981;
+      --accent4: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --danger: #ef4444;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .logo h1 { font-size: 18px; font-weight: 700; }
+    .logo span { font-size: 12px; color: var(--muted); }
+    .status-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 20px; padding: 6px 14px;
+      font-size: 13px; color: var(--accent3);
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      background: var(--accent3);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    /* LAYOUT */
+    .container { max-width: 1400px; margin: 0 auto; padding: 32px; }
+
+    /* STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform .2s, border-color .2s;
+    }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+    .stat-value { font-size: 28px; font-weight: 800; }
+    .stat-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .gradient-blue { background: linear-gradient(135deg, var(--accent), #1d4ed8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-purple { background: linear-gradient(135deg, var(--accent2), #6d28d9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-green { background: linear-gradient(135deg, var(--accent3), #047857); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-amber { background: linear-gradient(135deg, var(--accent4), #b45309); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* PANELS */
+    .panels { display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+    @media(max-width:900px){ .panels{grid-template-columns:1fr;} }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      height: fit-content;
+      position: sticky; top: 90px;
+    }
+    .sidebar h2 { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing:.05em; margin-bottom: 16px; }
+    .search-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .state-list { max-height: 420px; overflow-y: auto; }
+    .state-list::-webkit-scrollbar { width: 4px; }
+    .state-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .state-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .15s;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .state-item:hover { background: rgba(59,130,246,.1); }
+    .state-item.active { background: rgba(59,130,246,.2); border-left: 3px solid var(--accent); }
+    .state-model-tag {
+      font-size: 10px; font-weight: 600; padding: 2px 8px;
+      border-radius: 20px; text-transform: uppercase; letter-spacing:.04em;
+    }
+    .tag-arima { background: rgba(59,130,246,.2); color: var(--accent); }
+    .tag-prophet { background: rgba(139,92,246,.2); color: var(--accent2); }
+    .tag-xgboost { background: rgba(16,185,129,.2); color: var(--accent3); }
+    .tag-ets { background: rgba(245,158,11,.2); color: var(--accent4); }
+
+    /* MAIN CONTENT */
+    .main { display: flex; flex-direction: column; gap: 24px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .card-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* FORECAST TABLE */
+    .forecast-header {
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .state-name-big { font-size: 24px; font-weight: 800; }
+    .model-badge {
+      padding: 4px 14px; border-radius: 20px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+    }
+    .weeks-control { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .weeks-control label { font-size: 13px; color: var(--muted); }
+    .weeks-control input[type=range] { accent-color: var(--accent); width: 100px; }
+    .weeks-val { font-size: 14px; font-weight: 700; color: var(--accent); min-width: 30px; }
+
+    .forecast-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .forecast-table th {
+      text-align: left; padding: 10px 14px;
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .05em;
+      border-bottom: 1px solid var(--border);
+    }
+    .forecast-table td {
+      padding: 12px 14px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(30,45,69,.5);
+    }
+    .forecast-table tr:last-child td { border-bottom: none; }
+    .forecast-table tr:hover td { background: rgba(59,130,246,.04); }
+    .week-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px;
+      background: rgba(59,130,246,.15); color: var(--accent);
+      border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+    .sales-val { font-weight: 700; font-size: 15px; }
+    .bar-cell { width: 160px; }
+    .mini-bar {
+      height: 6px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .4s ease;
+    }
+
+    /* CHART */
+    .chart-wrap { position: relative; height: 280px; }
+
+    /* MODEL COMPARISON */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .model-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color .2s, transform .2s;
+    }
+    .model-card.best { border-color: var(--accent3); }
+    .model-card:hover { transform: translateY(-2px); }
+    .model-card-name { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; align-items:center; justify-content:space-between; }
+    .best-crown { font-size: 14px; }
+    .model-metric { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .model-metric span { color: var(--text); font-weight: 600; float: right; }
+
+    /* LOADING */
+    .loading {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; padding: 60px; color: var(--muted);
+    }
+    .spinner {
+      width: 24px; height: 24px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to{transform:rotate(360deg)} }
+
+    /* MODEL DISTRIBUTION */
+    .dist-bar-wrap { margin-top: 12px; }
+    .dist-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+    .dist-label { width: 80px; color: var(--muted); }
+    .dist-bar-bg { flex: 1; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+    .dist-bar-fill { height: 100%; border-radius: 4px; transition: width .6s ease; }
+    .dist-count { font-weight: 700; min-width: 28px; text-align: right; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">📊</div>
+    <div>
+      <h1>Sales Forecasting Dashboard</h1>
+      <span>Beverage Industry · 43 US States · 8-Week Forecast</span>
+    </div>
+  </div>
+  <div class="status-badge">
+    <div class="status-dot"></div>
+    API Online
+  </div>
+</header>
+
+<div class="container">
+  <!-- Stats Row -->
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-label">Total States</div>
+      <div class="stat-value gradient-blue" id="statStates">—</div>
+      <div class="stat-sub">Models trained</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Best Model (Most Common)</div>
+      <div class="stat-value gradient-purple" id="statBestModel">—</div>
+      <div class="stat-sub" id="statBestCount">across states</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Forecast Horizon</div>
+      <div class="stat-value gradient-green">8 Weeks</div>
+      <div class="stat-sub">Per state</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Models Compared</div>
+      <div class="stat-value gradient-amber">4</div>
+      <div class="stat-sub">ARIMA · ETS · Prophet · XGBoost</div>
+    </div>
+  </div>
+
+  <div class="panels">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>States</h2>
+      <input class="search-box" type="text" id="searchBox" placeholder="Search state..." />
+      <div class="state-list" id="stateList">
+        <div class="loading"><div class="spinner"></div> Loading…</div>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+      <!-- Forecast Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">8-Week Sales Forecast</div>
+            <div class="card-sub">Auto-selected best model per state</div>
+          </div>
+          <div class="weeks-control">
+            <label>Weeks:</label>
+            <input type="range" id="weeksSlider" min="1" max="12" value="8" />
+            <span class="weeks-val" id="weeksVal">8</span>
+          </div>
+        </div>
+        <div id="forecastContent">
+          <div class="loading"><div class="spinner"></div> Select a state to view forecast</div>
+        </div>
+      </div>
+
+      <!-- Chart Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Forecast Trend</div>
+            <div class="card-sub" id="chartSub">Select a state to view chart</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="forecastChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Model Comparison Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Model Comparison</div>
+            <div class="card-sub" id="modelSub">All models evaluated per state</div>
+          </div>
+        </div>
+        <div id="modelContent">
+          <div class="loading" style="padding:30px">Select a state to see model metrics</div>
+        </div>
+      </div>
+
+      <!-- Distribution Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Model Distribution</div>
+            <div class="card-sub">Which model won across all 43 states</div>
+          </div>
+        </div>
+        <div class="dist-bar-wrap" id="distContent">
+          <div class="loading" style="padding:20px">Loading…</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:8000/api';
+let chart = null;
+let allStates = {};
+let currentState = null;
+let weeksVal = 8;
+
+const MODEL_COLORS = {
+  ARIMA: '#3b82f6',
+  Prophet: '#8b5cf6',
+  XGBoost: '#10b981',
+  ETS: '#f59e0b',
+};
+
+function modelTag(name) {
+  const key = 'tag-' + name.toLowerCase();
+  return `<span class="state-model-tag ${key}">${name}</span>`;
+}
+
+function fmt(num) {
+  if (num >= 1e9) return '$' + (num / 1e9).toFixed(2) + 'B';
+  if (num >= 1e6) return '$' + (num / 1e6).toFixed(2) + 'M';
+  return '$' + num.toLocaleString(undefined, {maximumFractionDigits: 0});
+}
+
+// Load states & summary
+async function loadData() {
+  const [statesRes, modelsRes] = await Promise.all([
+    fetch(`${API}/states`).then(r => r.json()),
+    fetch(`${API}/models`).then(r => r.json()),
+  ]);
+
+  allStates = modelsRes;
+
+  // Stats
+  document.getElementById('statStates').textContent = statesRes.total;
+  const dist = {};
+  for (const s in modelsRes) {
+    const m = modelsRes[s].best_model;
+    dist[m] = (dist[m] || 0) + 1;
+  }
+  const topModel = Object.entries(dist).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById('statBestModel').textContent = topModel[0];
+  document.getElementById('statBestCount').textContent = `${topModel[1]} of ${statesRes.total} states`;
+
+  // Distribution bar
+  renderDist(dist, statesRes.total);
+
+  // Sidebar list
+  renderStateList(statesRes.states, modelsRes);
+
+  // Default: Texas
+  if (statesRes.states.includes('Texas')) selectState('Texas');
+  else selectState(statesRes.states[0]);
+}
+
+function renderDist(dist, total) {
+  const colors = MODEL_COLORS;
+  const sorted = Object.entries(dist).sort((a, b) => b[1] - a[1]);
+  document.getElementById('distContent').innerHTML = sorted.map(([m, c]) => `
+    <div class="dist-row">
+      <span class="dist-label">${m}</span>
+      <div class="dist-bar-bg">
+        <div class="dist-bar-fill" style="width:${(c/total*100).toFixed(1)}%;background:${colors[m]||'#64748b'}"></div>
+      </div>
+      <span class="dist-count" style="color:${colors[m]||'#64748b'}">${c}</span>
+    </div>
+  `).join('');
+}
+
+function renderStateList(states, models) {
+  const list = document.getElementById('stateList');
+  list.innerHTML = states.map(s => {
+    const best = models[s]?.best_model || '?';
+    return `<div class="state-item" id="si-${s.replace(/ /g,'_')}" onclick="selectState('${s}')">
+      <span>${s}</span>${modelTag(best)}
+    </div>`;
+  }).join('');
+
+  document.getElementById('searchBox').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('.state-item').forEach(el => {
+      el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+}
+
+async function selectState(state) {
+  currentState = state;
+  // Highlight sidebar
+  document.querySelectorAll('.state-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('si-' + state.replace(/ /g, '_'));
+  if (el) { el.classList.add('active'); el.scrollIntoView({block:'nearest'}); }
+
+  // Load forecast
+  document.getElementById('forecastContent').innerHTML = `<div class="loading"><div class="spinner"></div> Loading forecast for ${state}…</div>`;
+  document.getElementById('modelContent').innerHTML = `<div class="loading" style="padding:30px"><div class="spinner"></div></div>`;
+
+  try {
+    const [predRes, modelRes] = await Promise.all([
+      fetch(`${API}/predictions/${encodeURIComponent(state)}?weeks=${weeksVal}`).then(r => r.json()),
+      fetch(`${API}/models/${encodeURIComponent(state)}`).then(r => r.json()),
+    ]);
+    renderForecast(predRes);
+    renderModelComparison(modelRes);
+    renderChart(predRes);
+  } catch(e) {
+    document.getElementById('forecastContent').innerHTML = `<div style="color:var(--danger);padding:20px">Error: ${e.message}</div>`;
+  }
+}
+
+function renderForecast(data) {
+  const preds = data.predictions;
+  const maxSales = Math.max(...preds.map(p => p.predicted_sales));
+  const best = data.model_used;
+  const color = MODEL_COLORS[best] || '#64748b';
+
+  document.getElementById('forecastContent').innerHTML = `
+    <div class="forecast-header" style="margin-bottom:16px">
+      <span class="state-name-big">${data.state}</span>
+      <span class="model-badge" style="background:${color}22;color:${color};border:1px solid ${color}44">${best}</span>
+      <span style="color:var(--muted);font-size:13px;margin-left:8px">${data.forecast_horizon_weeks}-week forecast</span>
+    </div>
+    <table class="forecast-table">
+      <thead><tr>
+        <th>Week</th><th>Date</th><th>Predicted Sales</th><th class="bar-cell">Relative</th>
+      </tr></thead>
+      <tbody>
+        ${preds.map(p => `<tr>
+          <td><span class="week-num">${p.week_number}</span></td>
+          <td>${p.date}</td>
+          <td><span class="sales-val">${fmt(p.predicted_sales)}</span></td>
+          <td class="bar-cell">
+            <div class="mini-bar" style="width:${(p.predicted_sales/maxSales*100).toFixed(1)}%"></div>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderChart(data) {
+  const preds = data.predictions;
+  const labels = preds.map(p => p.date);
+  const values = preds.map(p => p.predicted_sales);
+  const color = MODEL_COLORS[data.model_used] || '#3b82f6';
+  document.getElementById('chartSub').textContent = `${data.state} · ${data.model_used} model`;
+
+  if (chart) chart.destroy();
+  chart = new Chart(document.getElementById('forecastChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Predicted Sales',
+        data: values,
+        borderColor: color,
+        backgroundColor: color + '18',
+        borderWidth: 2.5,
+        pointBackgroundColor: color,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        fill: true,
+        tension: 0.4,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ' ' + fmt(ctx.raw)
+          },
+          backgroundColor: '#1a2235',
+          borderColor: '#1e2d45',
+          borderWidth: 1,
+          titleColor: '#e2e8f0',
+          bodyColor: '#94a3b8',
+        }
+      },
+      scales: {
+        x: { grid: { color: '#1e2d4520' }, ticks: { color: '#64748b', font: { size: 11 } } },
+        y: {
+          grid: { color: '#1e2d4530' },
+          ticks: {
+            color: '#64748b', font: { size: 11 },
+            callback: v => fmt(v)
+          }
+        }
+      }
+    }
+  });
+}
+
+function renderModelComparison(data) {
+  const mc = data.model_comparison || {};
+  const best = data.best_model;
+  document.getElementById('modelSub').textContent = `${data.state} · Best: ${best} (${data.primary_metric})`;
+
+  const cards = Object.entries(mc).map(([name, info]) => {
+    const isBest = name === best;
+    const color = MODEL_COLORS[name] || '#64748b';
+    const metrics = info.metrics || {};
+    const rmse = metrics.RMSE != null ? fmt(metrics.RMSE) : 'N/A';
+    const mae = metrics.MAE != null ? fmt(metrics.MAE) : 'N/A';
+    const mape = metrics.MAPE != null ? metrics.MAPE.toFixed(2) + '%' : 'N/A';
+    const t = metrics.train_time_seconds != null ? metrics.train_time_seconds.toFixed(1) + 's' : 'N/A';
+
+    return `<div class="model-card ${isBest ? 'best' : ''}">
+      <div class="model-card-name" style="color:${color}">
+        ${name} ${isBest ? '<span class="best-crown">👑</span>' : ''}
+      </div>
+      <div class="model-metric">RMSE <span>${rmse}</span></div>
+      <div class="model-metric">MAE <span>${mae}</span></div>
+      <div class="model-metric">MAPE <span>${mape}</span></div>
+      <div class="model-metric">Train time <span>${t}</span></div>
+      ${info.status === 'failed' ? `<div style="color:var(--danger);font-size:11px;margin-top:6px">⚠ ${info.error || 'Failed'}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('modelContent').innerHTML = `<div class="model-grid">${cards}</div>`;
+}
+
+// Weeks slider
+document.getElementById('weeksSlider').addEventListener('input', e => {
+  weeksVal = +e.target.value;
+  document.getElementById('weeksVal').textContent = weeksVal;
+  if (currentState) selectState(currentState);
+});
+
+// Init
+loadData().catch(err => {
+  document.getElementById('stateList').innerHTML = `<div style="color:var(--danger);padding:16px;font-size:13px">⚠ Cannot connect to API.<br>Make sure server is running at localhost:8000</div>`;
+});
+</script>
+</body>
+</html>
